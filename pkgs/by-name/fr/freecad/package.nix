@@ -1,6 +1,7 @@
 {
   lib,
   callPackage,
+  clipper2,
   cmake,
   coin3d,
   doxygen,
@@ -89,6 +90,7 @@ freecad-utils.makeCustomizable (
     ];
 
     buildInputs = [
+      clipper2
       coin3d
       eigen
       fmt
@@ -132,6 +134,7 @@ freecad-utils.makeCustomizable (
       (lib.cmakeBool "BUILD_QT5" false)
       (lib.cmakeBool "BUILD_QT6" true)
       (lib.cmakeBool "FREECAD_USE_EXTERNAL_COIN_PIVY" true)
+      (lib.cmakeBool "FREECAD_USE_EXTERNAL_CLIPPER2" true)
     ];
 
     qtWrapperArgs =
