@@ -12,6 +12,7 @@
   gts,
   hdf5,
   ifcopenshell,
+  libe57format,
   libGLU,
   libredwg,
   libspnav,
@@ -96,6 +97,7 @@ freecad-utils.makeCustomizable (
       fmt
       gts
       hdf5
+      libe57format
       libGLU
       libxmu
       libspnav
@@ -135,6 +137,7 @@ freecad-utils.makeCustomizable (
       (lib.cmakeBool "BUILD_QT6" true)
       (lib.cmakeBool "FREECAD_USE_EXTERNAL_COIN_PIVY" true)
       (lib.cmakeBool "FREECAD_USE_EXTERNAL_CLIPPER2" true)
+      (lib.cmakeBool "FREECAD_USE_EXTERNAL_E57FORMAT" true)
     ];
 
     qtWrapperArgs =
