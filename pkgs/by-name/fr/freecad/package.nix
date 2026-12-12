@@ -10,6 +10,7 @@
   graphviz,
   gts,
   hdf5,
+  ifcopenshell,
   libGLU,
   libredwg,
   libspnav,
@@ -18,7 +19,7 @@
   mpi,
   ninja,
   ode,
-  opencascade-occt,
+  opencascade-occt_8,
   microsoft-gsl,
   pkg-config,
   python3Packages,
@@ -37,11 +38,17 @@
   writeShellScript,
 }:
 let
+  vtkForFreecad = python3Packages.vtk.override { opencascade-occt = opencascade-occt_8; };
+
+  ifcForFreecad = python3Packages.ifcopenshell.override {
+    ifcopenshell = ifcopenshell.override { opencascade-occt = opencascade-occt_8; };
+  };
+
   pythonDeps = with python3Packages; [
     boost
     defusedxml # for addon manager
     gitpython # for addon manager
-    ifcopenshell
+    ifcForFreecad
     matplotlib
     opencamlib
     pivy
@@ -53,7 +60,7 @@ let
     pyyaml # (at least for) PyrateWorkbench
     scipy
     shiboken6
-    vtk
+    vtkForFreecad
     networkx # for sheetmetal plugin
   ];
 
@@ -96,7 +103,7 @@ freecad-utils.makeCustomizable (
       xercesc
       yaml-cpp
       zlib
-      opencascade-occt
+      opencascade-occt_8
       microsoft-gsl
       qt6.qtbase
       qt6.qtsvg
