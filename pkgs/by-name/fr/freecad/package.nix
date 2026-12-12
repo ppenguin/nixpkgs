@@ -131,6 +131,7 @@ freecad-utils.makeCustomizable (
       (lib.cmakeBool "FREECAD_USE_PYBIND11" true)
       (lib.cmakeBool "BUILD_QT5" false)
       (lib.cmakeBool "BUILD_QT6" true)
+      (lib.cmakeBool "FREECAD_USE_EXTERNAL_COIN_PIVY" true)
     ];
 
     qtWrapperArgs =
