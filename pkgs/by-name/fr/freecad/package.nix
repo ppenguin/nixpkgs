@@ -141,6 +141,9 @@ freecad-utils.makeCustomizable (
       (lib.cmakeBool "FREECAD_USE_EXTERNAL_CLIPPER2" true)
       (lib.cmakeBool "FREECAD_USE_EXTERNAL_E57FORMAT" true)
       (lib.cmakeBool "FREECAD_USE_EXTERNAL_JSON" true)
+      # FREECAD_USE_EXTERNAL_PYCXX needs PyCXX.pc (not shipped by nixpkgs); set the paths directly
+      (lib.cmakeFeature "PYCXX_INCLUDE_DIRS" "${lib.getDev python3Packages.pycxx}/include")
+      (lib.cmakeFeature "PYCXX_SOURCE_DIR" "${lib.getDev python3Packages.pycxx}/src")
     ];
 
     qtWrapperArgs =
