@@ -19,6 +19,7 @@
   libxmu,
   medfile,
   mpi,
+  nlohmann_json,
   ninja,
   ode,
   opencascade-occt_8,
@@ -103,6 +104,7 @@ freecad-utils.makeCustomizable (
       libspnav
       medfile
       mpi
+      nlohmann_json
       ode
       xercesc
       yaml-cpp
@@ -138,6 +140,7 @@ freecad-utils.makeCustomizable (
       (lib.cmakeBool "FREECAD_USE_EXTERNAL_COIN_PIVY" true)
       (lib.cmakeBool "FREECAD_USE_EXTERNAL_CLIPPER2" true)
       (lib.cmakeBool "FREECAD_USE_EXTERNAL_E57FORMAT" true)
+      (lib.cmakeBool "FREECAD_USE_EXTERNAL_JSON" true)
     ];
 
     qtWrapperArgs =
